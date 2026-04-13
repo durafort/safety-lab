@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Durafort Safety Lab | Treinamento de EPIs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-badge">DF</span>
+        <span>
+          <strong>Durafort Safety Lab</strong>
+          <small>Treinamento inteligente em EPIs</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#epis">EPIs</a>
+        <a href="#setores">Setores</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="#area-funcionario">Área do Funcionário</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Segurança prática para o chão de fábrica</p>
+          <h1>Aprender a usar EPIs pode ser leve, visual e decisivo para salvar vidas.</h1>
+          <p class="hero-text">
+            A plataforma da Durafort foi pensada para os colaboradores do Espírito Santo aprenderem,
+            praticarem e testarem seus conhecimentos com exemplos próximos da rotina real da fábrica.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quiz">Iniciar treinamento</a>
+            <a class="btn btn-secondary" href="#epis">Conhecer os EPIs</a>
+          </div>
+          <div class="hero-stats">
+            <article><strong>7</strong><span>módulos interativos</span></article>
+            <article><strong>100%</strong><span>foco em segurança</span></article>
+            <article><strong>1</strong><span>objetivo: voltar bem para casa</span></article>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card card-glow">
+            <div class="scene-badge">Ambiente fabril seguro</div>
+            <div class="factory-illustration">
+              <div class="factory-bar"></div>
+              <div class="worker worker-main">
+                <span class="helmet"></span>
+                <span class="goggles"></span>
+                <span class="mask"></span>
+                <span class="body"></span>
+                <span class="boots"></span>
+              </div>
+              <div class="worker worker-support">
+                <span class="helmet"></span>
+                <span class="body"></span>
+              </div>
+              <div class="safety-chip chip-1">Óculos</div>
+              <div class="safety-chip chip-2">Botas</div>
+              <div class="safety-chip chip-3">Protetor auricular</div>
+            </div>
+            <div class="hero-panel">
+              <strong>Mensagem institucional</strong>
+              <p>Na Durafort, segurança não é etapa extra. É parte do trabalho bem feito em todos os setores.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section feature-strip">
+        <article class="feature-card"><span class="feature-icon">01</span><div><h3>Educar</h3><p>Explicações simples sobre a função e o uso correto de cada EPI.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">02</span><div><h3>Engajar</h3><p>Quiz gamificado, desafios práticos e feedback imediato.</p></div></article>
+        <article class="feature-card"><span class="feature-icon">03</span><div><h3>Avaliar</h3><p>Pontuação, acompanhamento do colaborador e certificado simbólico.</p></div></article>
+      </section>
+
+      <section class="section" id="epis">
+        <div class="section-heading">
+          <p class="eyebrow">Conheça os EPIs</p>
+          <h2>Equipamentos essenciais para a proteção em diferentes atividades da fábrica</h2>
+          <p>Toque nos cartões para ver a função de cada item de forma rápida e didática.</p>
+        </div>
+        <div class="epi-grid" id="epiGrid"></div>
+      </section>
+
+      <section class="section" id="setores">
+        <div class="section-heading">
+          <p class="eyebrow">EPIs por setor</p>
+          <h2>Cada ambiente tem riscos diferentes e exige proteção adequada</h2>
+          <p>Selecione um setor real da operação para descobrir os EPIs obrigatórios e a razão de cada exigência.</p>
+        </div>
+        <div class="sector-layout">
+          <div class="sector-list" id="sectorButtons"></div>
+          <div class="sector-panel card-glow" id="sectorDetails">
+            <h3>Escolha um setor</h3>
+            <p>Veja aqui os EPIs obrigatórios, o motivo do uso e os principais cuidados daquele ambiente.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quiz">
+        <div class="section-heading">
+          <p class="eyebrow">Jogo interativo</p>
+          <h2>Quiz gamificado com situações reais do ambiente fabril</h2>
+          <p>Responda, ganhe pontos e receba feedback imediato para fixar o conteúdo.</p>
+        </div>
+        <div class="quiz-shell">
+          <aside class="quiz-score card-glow">
+            <span class="label">Pontuação atual</span>
+            <strong id="scoreValue">0</strong>
+            <p id="progressText">Pergunta 1 de 5</p>
+            <div class="progress-bar"><span id="progressFill"></span></div>
+          </aside>
+          <div class="quiz-card card-glow">
+            <span class="quiz-tag">Desafio de segurança</span>
+            <h3 id="questionText">Carregando pergunta...</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="nextQuestionBtn" disabled>Próxima pergunta</button>
+              <button class="btn btn-secondary" id="restartQuizBtn">Reiniciar quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="simulador">
+        <div class="section-heading">
+          <p class="eyebrow">Simulador de situações de risco</p>
+          <h2>Identifique erros antes que virem acidentes</h2>
+          <p>Observe a cena ilustrada e clique nos comportamentos inseguros relacionados ao uso dos EPIs.</p>
+        </div>
+        <div class="simulator-shell">
+          <div class="simulator-scene card-glow">
+            <div class="simulator-banner"><strong>Cenário:</strong> preparação da linha de produção</div>
+            <div class="risk-area">
+              <div class="risk-background">
+                <div class="machine"></div>
+                <div class="risk-worker"><span class="helmet"></span><span class="body"></span></div>
+              </div>
+              <button class="hotspot" data-risk="ear" style="top: 20%; left: 58%;"><span>Sem protetor auricular</span></button>
+              <button class="hotspot" data-risk="eye" style="top: 30%; left: 48%;"><span>Sem óculos</span></button>
+              <button class="hotspot" data-risk="foot" style="top: 75%; left: 52%;"><span>Calçado inadequado</span></button>
+              <button class="hotspot decoy" data-risk="ok" style="top: 58%; left: 28%;"><span>Sinalização correta</span></button>
+            </div>
+          </div>
+          <aside class="simulator-panel card-glow">
+            <h3>Missão do turno</h3>
+            <p>Encontre os 3 erros de segurança na cena. Itens corretos não contam ponto.</p>
+            <ul class="simulator-list" id="riskChecklist">
+              <li data-risk-item="ear">Protetor auricular ausente</li>
+              <li data-risk-item="eye">Óculos de proteção ausentes</li>
+              <li data-risk-item="foot">Bota de segurança ausente</li>
+            </ul>
+            <div class="simulator-feedback" id="simulatorFeedback">Clique nos pontos destacados na ilustração para analisar a situação.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section chatbot-section" id="chatbot">
+        <div class="section-heading">
+          <p class="eyebrow">Chatbot inteligente</p>
+          <h2>Tire dúvidas rápidas sobre EPIs e regras de segurança</h2>
+          <p>Faça perguntas em linguagem simples e receba orientações práticas para a rotina na fábrica.</p>
+        </div>
+        <div class="chatbot-shell card-glow">
+          <div class="chat-header">
+            <div><strong>Assistente de Segurança Durafort</strong><p>Respostas objetivas para orientar o colaborador no dia a dia.</p></div>
+            <span class="status-pill">Online</span>
+          </div>
+          <div class="chat-window" id="chatWindow">
+            <article class="chat-message bot"><strong>Assistente</strong><p>Olá. Posso explicar por que usar EPIs, indicar proteções por setor e esclarecer regras de segurança de forma simples.</p></article>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ex.: Por que devo usar EPIs na produção?" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Enviar</button>
+          </form>
+          <p class="chat-note">Dica: pergunte sobre motivo do uso, setor, EPI ideal, risco evitado ou consequência de não usar.</p>
+        </div>
+      </section>
+
+      <section class="section" id="area-funcionario">
+        <div class="section-heading">
+          <p class="eyebrow">Área do funcionário</p>
+          <h2>Registre sua participação e gere seu certificado simbólico</h2>
+          <p>Preencha seu nome para acompanhar a pontuação do quiz e concluir o treinamento com reconhecimento visual.</p>
+        </div>
+        <div class="employee-shell">
+          <form class="employee-form card-glow" id="employeeForm">
+            <label for="employeeName">Nome do colaborador</label>
+            <input type="text" id="employeeName" placeholder="Digite seu nome completo">
+            <div class="employee-metrics">
+              <article><span>Pontuação do quiz</span><strong id="employeeScore">0 pts</strong></article>
+              <article><span>Status</span><strong id="employeeStatus">Em andamento</strong></article>
+            </div>
+            <button type="submit" class="btn btn-primary">Atualizar certificado</button>
+          </form>
+          <div class="certificate card-glow" id="certificate">
+            <div class="certificate-badge">CERTIFICADO SIMBÓLICO</div>
+            <h3 id="certificateName">Aguardando nome do colaborador</h3>
+            <p>Concluiu o treinamento introdutório sobre o uso correto de EPIs na Durafort, reforçando o compromisso com a segurança, a prevenção e o cuidado coletivo.</p>
+            <div class="certificate-meta">
+              <span id="certificateResult">Pontuação atual: 0 pontos</span>
+              <span>Unidade: Espírito Santo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
